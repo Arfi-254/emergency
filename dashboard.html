@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MediRide </title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet"/>
+</head>
+<body class="dashboard-page">
+
+  <nav>
+    <div class="nav-logo"> MediRide</div>
+    <a href="home.html">home</a>
+    <a href="index.html" class="nav-link">← Patient Form</a>
+    <a href="dashboard.html" class="nav-link">Admin Dashboard →</a>
+
+  </nav>
+
+  <div class="dash-header">
+    <div>
+      <h1 class="dash-title">Dispatch Dashboard</h1>
+      <p class="dash-sub">Manage all incoming transport requests</p>
+    </div><br>
+    <button class="clear-btn" onclick="clearAllDone()">Clear Completed</button>
+  </div><br>
+
+  <div class="container">
+    <div class="stats-row">
+      <div class="stat-box"><span id="statTotal">0</span><small>Total Requests</small></div>
+      <div class="stat-box urgent"><span id="statPending">0</span><small>Pending</small></div>
+      <div class="stat-box critical"><span id="statCritical">0</span><small>Critical</small></div>
+      <div class="stat-box done"><span id="statDone">0</span><small>Completed</small></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="setTab('all', this)">All</button>
+      <button class="tab" onclick="setTab('pending', this)">Pending</button>
+      <button class="tab" onclick="setTab('accepted', this)">Accepted</button>
+      <button class="tab" onclick="setTab('done', this)">Completed</button>
+    </div>
+
+    <input type="text" id="dashSearch" class="dash-search" placeholder="🔍 Search by name, location or hospital..." oninput="renderDashboard()"/>
+
+    <div id="requestsList"></div>
+  </div>
+
+  <script src="script.js"></script>
+   <footer>
+    © 2026 Emergency Medical Transport System
+  </footer>
+
+</body>
+</html>
